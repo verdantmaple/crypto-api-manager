@@ -1,0 +1,15 @@
+{
+	"fixed": {
+		"file_version": "0.1.0"
+	},
+	"info": {
+		"0000": {
+			"ProductVersion": "0.1.0",
+			"CompanyName": "CryptoTools",
+			"FileDescription": "Cryptocurrency Exchange API Management Tool",
+			"LegalCopyright": "© 2026, My Company",
+			"ProductName": "Crypto API Manager",
+			"Comments": "This is a comment"
+		}
+	}
+}

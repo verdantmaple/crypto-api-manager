@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=Crypto API Manager
+Comment=Cryptocurrency Exchange API Management Tool
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/crypto-manager.exe %u
+Terminal=false
+Type=Application
+Icon=crypto-manager.exe
+Categories=Utility;
+StartupWMClass=crypto-manager.exe
+
+ 

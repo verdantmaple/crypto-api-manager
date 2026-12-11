@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "preserve",
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@services/*": ["bindings/github.com/crypto-manager/internal/services/*"],
+      "@services": ["bindings/github.com/crypto-manager/internal/services/index"],
+      "@models/*": ["bindings/github.com/crypto-manager/internal/models/*"],
+      "@models": ["bindings/github.com/crypto-manager/internal/models/index"],
+      "@exchanges/*": ["bindings/github.com/crypto-manager/internal/exchanges/*"],
+      "@exchanges": ["bindings/github.com/crypto-manager/internal/exchanges/index"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue",
+    "bindings/**/*.ts"
+  ],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}
