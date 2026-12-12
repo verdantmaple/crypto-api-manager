@@ -25,6 +25,7 @@ import {
   NDescriptionsItem,
   NSpin,
   NAlert,
+  NCheckbox,
   useMessage,
   useDialog,
   type DataTableColumns,
@@ -52,6 +53,7 @@ const market = ref<'spot' | 'futures'>('futures')
 const submitting = ref(false)
 const fetchingPrice = ref(false)
 const currentPrice = ref('')
+const hideSubAccounts = ref(true)
 
 const orderForm = ref({
   symbol: 'BTCUSDT',
@@ -71,8 +73,16 @@ const selectedKey = computed<APIKey | undefined>(() => {
   return apiStore.apiKeys.find(k => k.id === selectedApiKeyId.value)
 })
 
+function isSubAccountKey(k: APIKey): boolean {
+  return !!k.parent_key_id || !!(k.sub_account_email && k.sub_account_email.trim())
+}
+
 const apiKeyOptions = computed(() => {
-  return apiStore.usableKeys.map(k => ({
+  let keys = apiStore.usableKeys
+  if (hideSubAccounts.value) {
+    keys = keys.filter(k => !isSubAccountKey(k))
+  }
+  return keys.map(k => ({
     label: `${k.label} (${k.exchange.toUpperCase()})`,
     value: k.id,
   }))
@@ -323,6 +333,13 @@ watch(market, () => {
   }
 })
 
+watch(hideSubAccounts, (hide) => {
+  if (!hide) return
+  if (selectedKey.value && isSubAccountKey(selectedKey.value)) {
+    selectedApiKeyId.value = null
+  }
+})
+
 onMounted(async () => {
   if (authStore.userId) {
     await apiStore.loadAPIKeys(authStore.userId)
@@ -350,7 +367,13 @@ onActivated(async () => {
   <div class="trading">
     <NGrid :cols="24" :x-gap="16" :y-gap="16">
       <NGi :span="7">
-        <NCard title="下单">
+        <NCard>
+          <template #header>
+            <div class="order-card-header">
+              <span>下单</span>
+              <NCheckbox v-model:checked="hideSubAccounts" size="small">隐藏子账户</NCheckbox>
+            </div>
+          </template>
           <NForm label-placement="left" label-width="80">
             <NFormItem label="选择 API">
               <NSelect
@@ -493,6 +516,12 @@ onActivated(async () => {
 <style scoped>
 .trading {
   max-width: 1400px;
+}
+
+.order-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 :deep(.buy-btn.n-radio-button--checked) {
